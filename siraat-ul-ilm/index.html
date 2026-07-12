@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071013">
+  <meta name="description" content="Siraat ul Ilm — Premium Islamic Hifz & Team Management Platform">
+  <title>Siraat ul Ilm</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div id="loading-screen" class="loading-screen" aria-hidden="true">
+    <div class="loading-orb"></div>
+    <div class="loading-card">
+      <div class="brand-mark large">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGradientLoading" x1="0%" x2="100%" y1="0%" y2="100%">
+              <stop offset="0%" stop-color="#1f8f72" />
+              <stop offset="100%" stop-color="#d4af37" />
+            </linearGradient>
+          </defs>
+          <path d="M60 8 74 28 98 22 92 46 112 60 92 74 98 98 74 92 60 112 46 92 22 98 28 74 8 60 28 46 22 22 46 28Z" fill="none" stroke="url(#brandGradientLoading)" stroke-width="6" stroke-linejoin="round" />
+          <path d="M60 28c-18 0-32 14-32 32 0 16 11 29 26 32 2-12 8-22 18-31 9-8 17-13 20-24-6-6-14-9-24-9Z" fill="url(#brandGradientLoading)" opacity=".92" />
+        </svg>
+      </div>
+      <strong>Siraat ul Ilm</strong>
+      <p>Preparing your offline-ready Hifz workspace…</p>
+      <div class="loading-bars"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <div id="auth-root"></div>
+
+  <div id="app-shell" class="app-shell is-loading">
+    <button id="sidebar-backdrop" class="sidebar-backdrop" hidden data-action="toggle-sidebar" aria-hidden="true"></button>
+
+    <aside id="sidebar" class="sidebar glass-panel" aria-label="Primary navigation">
+      <div class="sidebar-top">
+        <div class="brand-wrap">
+          <div class="brand-mark">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <linearGradient id="brandGradient" x1="0%" x2="100%" y1="0%" y2="100%">
+                  <stop offset="0%" stop-color="#209377" />
+                  <stop offset="100%" stop-color="#d8b14a" />
+                </linearGradient>
+              </defs>
+              <path d="M60 8 74 28 98 22 92 46 112 60 92 74 98 98 74 92 60 112 46 92 22 98 28 74 8 60 28 46 22 22 46 28Z" fill="none" stroke="url(#brandGradient)" stroke-width="6" stroke-linejoin="round" />
+              <path d="M60 28c-18 0-32 14-32 32 0 16 11 29 26 32 2-12 8-22 18-31 9-8 17-13 20-24-6-6-14-9-24-9Z" fill="url(#brandGradient)" opacity=".92" />
+            </svg>
+          </div>
+          <div>
+            <h1>Siraat ul Ilm</h1>
+            <p id="institution-name">Siraat ul Ilm</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Sections">
+        <button class="nav-item is-active" data-nav-section="dashboard"><span>Dashboard</span></button>
+        <button class="nav-item" data-nav-section="teams"><span>Teams</span></button>
+        <button class="nav-item" data-nav-section="students"><span>Students</span></button>
+        <button class="nav-item" data-nav-section="reciters"><span>Reciters</span></button>
+        <button class="nav-item" data-nav-section="attendance"><span>Attendance</span></button>
+        <button class="nav-item" data-nav-section="memorization"><span>Memorization</span></button>
+        <button class="nav-item" data-nav-section="revision"><span>Revision</span></button>
+        <button class="nav-item" data-nav-section="leaderboard"><span>Leaderboard</span></button>
+        <button class="nav-item" data-nav-section="reviews"><span>Reviews</span></button>
+        <button class="nav-item" data-nav-section="notes"><span>Notes</span></button>
+        <button class="nav-item" data-nav-section="complaints"><span>Complaints</span></button>
+        <button class="nav-item" data-nav-section="achievements"><span>Achievements</span></button>
+        <button class="nav-item" data-nav-section="reports"><span>Reports</span></button>
+        <button class="nav-item" data-nav-section="settings"><span>Settings</span></button>
+        <button class="nav-item" data-nav-section="profile"><span>Profile</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-note">
+          <span id="role-badge" class="role-badge role-viewer">Viewer</span>
+          <p>Offline-first · IndexedDB powered · PWA installable</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="shell-main">
+      <header class="topbar glass-panel">
+        <div class="topbar-start">
+          <button id="mobile-menu-button" class="icon-button mobile-only" type="button" data-action="toggle-sidebar" aria-label="Open navigation">☰</button>
+          <div>
+            <span class="eyebrow">Current Workspace</span>
+            <h2 id="current-section-title">Dashboard</h2>
+            <p id="current-section-subtitle">Viewer mode is active. Browse records safely in read-only mode.</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="button button-ghost" type="button" data-action="open-command">Search</button>
+          <button id="theme-toggle-button" class="button button-ghost" type="button" data-action="toggle-theme">Light Mode</button>
+          <button id="install-button" class="button button-secondary" type="button" data-action="install-app" hidden>Install App</button>
+          <button id="admin-toggle-button" class="button button-primary" type="button" data-action="logout-session" hidden aria-hidden="true">Logout</button>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1" aria-live="polite"></main>
+    </div>
+
+    <div id="fab-root"></div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="command-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
